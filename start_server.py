@@ -12,7 +12,7 @@ import sys
 
 def main():
     # 設定埠號
-    PORT = 8000
+    PORT = 8001
     
     # 切換到腳本所在目錄
     os.chdir(os.path.dirname(os.path.abspath(__file__)))

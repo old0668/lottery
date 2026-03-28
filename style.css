@@ -38,13 +38,42 @@ body {
     pointer-events: none;
 }
 
+.mute-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.mute-btn:hover {
+    transform: scale(1.1);
+    background: #fff;
+}
+
+.mute-btn.muted {
+    background: rgba(200, 200, 200, 0.9);
+}
+
 .game-header {
     position: fixed;
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
-    z-index: 11;
+    z-index: 20;
     pointer-events: auto;
     background: rgba(255, 255, 255, 0.9);
     padding: 10px 20px;
@@ -66,25 +95,45 @@ body {
     margin-bottom: 5px;
 }
 
-.coins-display {
-    font-size: 1.1em;
-    color: #666;
-    font-weight: bold;
-}
-
 #score {
     color: #f39c12;
     font-size: 1.2em;
 }
 
-#coins-found {
-    color: #27ae60;
-    font-size: 1.2em;
+.coins-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
 }
 
-#coins-total {
-    color: #3498db;
-    font-size: 1.2em;
+.coin-slot {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.coin-slot.filled {
+    background: radial-gradient(circle, #ffd700, #ffed4e, #ffd700);
+    border: 2px solid #ff9500;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    transform: scale(1.1);
+}
+
+.coin-slot.filled::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
 }
 
 .screen {

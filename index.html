@@ -10,6 +10,11 @@
 </head>
 <body>
     <div class="game-container">
+        <audio id="bg-music" loop preload="auto"></audio>
+        <audio id="coin-sound" preload="auto">
+            <source src="din.mp3" type="audio/mpeg">
+        </audio>
+        <button id="mute-btn" class="mute-btn" title="切換靜音">🔊</button>
         <header class="game-header">
             <h1>刮刮樂尋金幣</h1>
             <div class="score-display">
@@ -17,10 +22,9 @@
                 <span id="score">0</span>
             </div>
             <div class="coins-display">
-                <span>金幣: </span>
-                <span id="coins-found">0</span>
-                <span> / </span>
-                <span id="coins-total">3</span>
+                <div class="coin-slot" id="slot-1"></div>
+                <div class="coin-slot" id="slot-2"></div>
+                <div class="coin-slot" id="slot-3"></div>
             </div>
         </header>
         

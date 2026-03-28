@@ -25,6 +25,22 @@ class ScratchGame {
         this.localPhotos = [];
         this.photos = [];
         
+        // 背景音樂檔案列表
+        this.musicFiles = [
+            'music/music01.mp3',
+            'music/music02.mp3',
+            'music/music03.mp3',
+            'music/music04.mp3',
+            'music/music05.mp3',
+            'music/music06.mp3',
+            'music/music07.mp3',
+            'music/music08.mp3',
+            'music/music09.mp3',
+            'music/music10.mp3',
+            'music/music11.mp3'
+        ];
+        this.lastMusicIndex = -1; // 用於避免重複播放同一首
+        
         this.initElements();
         this.bindEvents();
         this.loadLocalPhotos();
@@ -97,8 +113,11 @@ class ScratchGame {
         this.nextLevelBtn = document.getElementById('next-level-btn');
         this.nextLevelContainer = document.getElementById('next-level-container');
         this.scoreElement = document.getElementById('score');
-        this.coinsFoundElement = document.getElementById('coins-found');
-        this.coinsTotalElement = document.getElementById('coins-total');
+        this.coinSlots = [
+            document.getElementById('slot-1'),
+            document.getElementById('slot-2'),
+            document.getElementById('slot-3')
+        ];
         this.photo = document.getElementById('photo');
         this.coins = [
             document.getElementById('coin1'),
@@ -108,11 +127,15 @@ class ScratchGame {
         this.canvas = document.getElementById('scratch-canvas');
         this.ctx = this.canvas.getContext('2d');
         this.photoContainer = document.getElementById('photo-container');
+        this.bgMusic = document.getElementById('bg-music');
+        this.coinSound = document.getElementById('coin-sound');
+        this.muteBtn = document.getElementById('mute-btn');
     }
     
     bindEvents() {
         this.startBtn.addEventListener('click', () => this.startGame());
         this.nextLevelBtn.addEventListener('click', () => this.nextLevel());
+        this.muteBtn.addEventListener('click', () => this.toggleMute());
         
         // 為每個金幣添加點擊事件
         this.coins.forEach((coin, index) => {
@@ -138,6 +161,13 @@ class ScratchGame {
         this.score = 0;
         this.currentLevel = 1;
         this.coinsFoundThisLevel = 0;
+        
+        // 播放隨機背景音樂
+        if (this.bgMusic) {
+            this.bgMusic.volume = 0.5; // 設定適中音量
+            this.playRandomMusic();
+        }
+        
         this.updateScore();
         this.updateCoinsDisplay();
         this.showGameScreen();
@@ -380,23 +410,50 @@ class ScratchGame {
         // 檢查金幣是否已經被收集
         if (this.coins[coinIndex].classList.contains('hidden') || !this.gameActive) return;
         
-        this.score++;
-        this.coinsFoundThisLevel++;
-        this.updateScore();
-        this.updateCoinsDisplay();
+        const coin = this.coins[coinIndex];
+        const targetSlot = this.coinSlots[this.coinsFoundThisLevel];
         
-        // 隱藏這個金幣
-        this.coins[coinIndex].classList.add('hidden');
-        this.coins[coinIndex].style.pointerEvents = 'none';
+        // 禁止再次點擊
+        coin.style.pointerEvents = 'none';
         
-        console.log(`收集了金幣 ${coinIndex + 1}！`);
-        console.log(`本關已找到金幣: ${this.coinsFoundThisLevel} / ${this.coinsInLevel}`);
+        // 取得目標位置
+        const slotRect = targetSlot.getBoundingClientRect();
         
-        // 檢查是否找到所有金幣
-        if (this.coinsFoundThisLevel >= this.coinsInLevel) {
-            console.log('🎉 找到所有金幣！關卡完成！');
-            this.levelComplete();
+        // 播放金幣收集音效
+        if (this.coinSound && (!this.bgMusic || !this.bgMusic.muted)) {
+            this.coinSound.currentTime = 0; // 從頭開始播放
+            this.coinSound.play().catch(e => console.log('音效播放失敗:', e));
         }
+
+        // 動畫移動到上方
+        coin.style.transition = 'all 0.6s cubic-bezier(0.5, 0, 0.5, 1)';
+        coin.style.left = slotRect.left + 'px';
+        coin.style.top = slotRect.top + 'px';
+        coin.style.transform = 'scale(0.8)';
+        coin.style.opacity = '0.7';
+
+        setTimeout(() => {
+            this.score++;
+            this.coinsFoundThisLevel++;
+            this.updateScore();
+            this.updateCoinsDisplay();
+            
+            // 隱藏原始金幣
+            coin.classList.add('hidden');
+            // 重置金幣樣式，供下一關使用
+            coin.style.transition = '';
+            coin.style.transform = 'scale(1.2)';
+            coin.style.opacity = '1';
+            
+            console.log(`收集了金幣 ${coinIndex + 1}！`);
+            console.log(`本關已找到金幣: ${this.coinsFoundThisLevel} / ${this.coinsInLevel}`);
+            
+            // 檢查是否找到所有金幣
+            if (this.coinsFoundThisLevel >= this.coinsInLevel) {
+                console.log('🎉 找到所有金幣！關卡完成！');
+                this.levelComplete();
+            }
+        }, 600);
     }
     
     levelComplete() {
@@ -417,6 +474,9 @@ class ScratchGame {
         this.coinsFoundThisLevel = 0; // 重置本關金幣計數
         this.updateCoinsDisplay(); // 更新顯示
         
+        // 切換背景音樂
+        this.playRandomMusic();
+        
         // 每3關重置照片陣列，讓照片可以重新使用
         if (this.currentLevel % 3 === 1) {
             console.log('重置照片陣列，照片可以重新使用');
@@ -432,10 +492,51 @@ class ScratchGame {
     }
     
     updateCoinsDisplay() {
-        this.coinsFoundElement.textContent = this.coinsFoundThisLevel;
-        this.coinsTotalElement.textContent = this.coinsInLevel;
-    }
-}
+        this.coinSlots.forEach((slot, index) => {
+            if (index < this.coinsFoundThisLevel) {
+                slot.classList.add('filled');
+            } else {
+                slot.classList.remove('filled');
+            }
+        });
+     }
+
+    toggleMute() {
+         if (this.bgMusic) {
+             this.bgMusic.muted = !this.bgMusic.muted;
+             this.muteBtn.textContent = this.bgMusic.muted ? '🔇' : '🔊';
+             this.muteBtn.classList.toggle('muted', this.bgMusic.muted);
+         }
+     }
+
+     playRandomMusic() {
+        if (!this.bgMusic) return;
+        
+        // 隨機選擇一首不同於上一首的音樂
+        let randomIndex;
+        do {
+            randomIndex = Math.floor(Math.random() * this.musicFiles.length);
+        } while (randomIndex === this.lastMusicIndex && this.musicFiles.length > 1);
+        
+        this.lastMusicIndex = randomIndex;
+        const musicPath = this.musicFiles[randomIndex];
+        
+        console.log('切換背景音樂:', musicPath);
+        
+        // 切換音樂來源並播放
+        this.bgMusic.src = musicPath;
+        this.bgMusic.load(); // 重新載入
+        
+        // 確保靜音狀態被保留
+        const isMuted = this.bgMusic.muted;
+        
+        this.bgMusic.play().then(() => {
+            console.log('音樂開始播放:', musicPath);
+        }).catch(error => {
+            console.log('音樂自動播放被阻止，等待點擊後播放:', error);
+        });
+     }
+  }
 
 // 當頁面載入完成時初始化遊戲
 document.addEventListener('DOMContentLoaded', () => {
