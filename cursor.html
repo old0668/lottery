@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>圖片轉Base64工具</title>
+</head>
+<body>
+    <input type="file" id="fileInput" accept="image/*">
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                const cursorCSS = `cursor: url('${base64}') 24 24, auto;`;
+                document.getElementById('result').innerHTML = `
+                    <h3>Base64編碼:</h3>
+                    <textarea style="width:100%;height:100px">${base64}</textarea>
+                    <h3>CSS語法:</h3>
+                    <textarea style="width:100%;height:50px">${cursorCSS}</textarea>
+                `;
+            };
+            
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>

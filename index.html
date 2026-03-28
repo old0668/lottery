@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>刮刮樂尋金幣</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>刮刮樂尋金幣</h1>
+            <div class="score-display">
+                <span>分數: </span>
+                <span id="score">0</span>
+            </div>
+        </header>
+        
+        <main class="game-main">
+            <div id="start-screen" class="screen">
+                <button id="start-btn" class="btn btn-primary">開始遊戲</button>
+            </div>
+            
+            <div id="game-screen" class="screen hidden">
+            <div class="game-area">
+                <div id="photo-container" class="photo-container">
+                    <img id="photo" src="" alt="遊戲照片">
+                    <div id="coin" class="coin hidden"></div>
+                    <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+                </div>
+            </div>
+            <div id="next-level-container" class="next-level-container hidden">
+                <button id="next-level-btn" class="btn btn-secondary">下一關</button>
+            </div>
+        </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

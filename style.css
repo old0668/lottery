@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.game-header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 11;
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.game-header h1 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-display {
+    font-size: 1.1em;
+    color: #666;
+    font-weight: bold;
+}
+
+#score {
+    color: #f39c12;
+    font-size: 1.2em;
+}
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 12;
+    pointer-events: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 10px;
+    pointer-events: auto;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+    color: white;
+    box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+    color: white;
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+}
+
+.game-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#photo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.scratch-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    cursor: url('finger.png') 24 24, pointer;
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+}
+
+.coin {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #ffd700, #ffed4e, #ffd700);
+    border-radius: 50%;
+    border: 2px solid #ff9500;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 15;
+    pointer-events: none;
+    transform: scale(1.2);
+}
+
+.coin::before {
+    content: '$';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #b8860b;
+}
+
+.coin:hover {
+    transform: scale(1.4);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 1);
+}
+
+.coin.hidden {
+    display: none !important;
+}
+
+.next-level-container {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 13;
+    pointer-events: auto;
+}
+
+.start-screen {
+    padding: 20px 0;
+}
+
+#start-btn {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 手機直式 (portrait) */
+@media (max-width: 768px) and (orientation: portrait) {
+    .game-container {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        padding: 15px;
+    }
+    
+    .game-header h1 {
+        font-size: 1.5em;
+    }
+    
+    .score-display {
+        font-size: 1em;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+    
+    .coin {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .coin::before {
+        font-size: 10px;
+    }
+}
+
+/* 手機橫式 (landscape) */
+@media (max-height: 768px) and (orientation: landscape) {
+    .game-container {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        padding: 10px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .game-header {
+        width: 100%;
+        margin-bottom: 5px;
+        flex-shrink: 0;
+    }
+    
+    .game-header h1 {
+        font-size: 1.3em;
+        margin-bottom: 5px;
+    }
+    
+    .score-display {
+        font-size: 0.9em;
+    }
+    
+    .game-main {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+    }
+    
+    .game-area {
+        flex: 1;
+    }
+    
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+        margin: 5px;
+    }
+    
+    .coin {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .coin::before {
+        font-size: 8px;
+    }
+}
+
+/* 平板直式 */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+    .game-container {
+        width: 95vw;
+        height: 95vh;
+        padding: 25px;
+    }
+    
+    .game-header h1 {
+        font-size: 2.2em;
+    }
+    
+    .score-display {
+        font-size: 1.3em;
+    }
+    
+    .btn {
+        padding: 14px 35px;
+        font-size: 1.2em;
+    }
+}
+
+/* 平板橫式 */
+@media (min-width: 769px) and (max-height: 1024px) and (orientation: landscape) {
+    .game-container {
+        width: 95vw;
+        height: 95vh;
+        padding: 20px;
+    }
+    
+    .game-header h1 {
+        font-size: 1.8em;
+    }
+    
+    .score-display {
+        font-size: 1.1em;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        font-size: 1.1em;
+    }
+}
+
+/* 超小螢幕設備 */
+@media (max-width: 480px) and (orientation: portrait) {
+    .game-header h1 {
+        font-size: 1.2em;
+    }
+    
+    .score-display {
+        font-size: 0.9em;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
+    
+    .coin {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .coin::before {
+        font-size: 8px;
+    }
+}
