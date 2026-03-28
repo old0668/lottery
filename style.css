@@ -63,10 +63,27 @@ body {
     font-size: 1.1em;
     color: #666;
     font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.coins-display {
+    font-size: 1.1em;
+    color: #666;
+    font-weight: bold;
 }
 
 #score {
     color: #f39c12;
+    font-size: 1.2em;
+}
+
+#coins-found {
+    color: #27ae60;
+    font-size: 1.2em;
+}
+
+#coins-total {
+    color: #3498db;
     font-size: 1.2em;
 }
 

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建立範例照片</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .photo-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .photo-preview {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .btn {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .download-link {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .download-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 刮刮樂遊戲 - 範例照片產生器</h1>
+        
+        <div class="instructions">
+            <h2>📝 使用說明</h2>
+            <p>這個頁面可以幫你建立範例照片，放入遊戲的 <code>photo</code> 資料夾中。</p>
+            <ol>
+                <li>點擊下方每個照片的「下載」按鈕</li>
+                <li>將下載的圖片檔案重新命名為 <code>photo1.jpg</code>, <code>photo2.jpg</code> 等格式</li>
+                <li>將檔案放入遊戲目錄的 <code>photo</code> 資料夾中</li>
+                <li>重新整理遊戲頁面即可看到你的照片！</li>
+            </ol>
+        </div>
+
+        <div class="photo-grid">
+            <div class="photo-item">
+                <div class="photo-preview" style="background: linear-gradient(45deg, #ff6b6b, #feca57);">
+                    🌅
+                </div>
+                <h3>日出風景</h3>
+                <button class="btn" onclick="downloadPhoto('photo1', '#ff6b6b', '#feca57')">下載照片 1</button>
+            </div>
+            
+            <div class="photo-item">
+                <div class="photo-preview" style="background: linear-gradient(45deg, #4ecdc4, #44a3aa);">
+                    🌊
+                </div>
+                <h3>海洋景色</h3>
+                <button class="btn" onclick="downloadPhoto('photo2', '#4ecdc4', '#44a3aa')">下載照片 2</button>
+            </div>
+            
+            <div class="photo-item">
+                <div class="photo-preview" style="background: linear-gradient(45deg, #45b7d1, #2c3e50);">
+                    🏔️
+                </div>
+                <h3>山脈風光</h3>
+                <button class="btn" onclick="downloadPhoto('photo3', '#45b7d1', '#2c3e50')">下載照片 3</button>
+            </div>
+            
+            <div class="photo-item">
+                <div class="photo-preview" style="background: linear-gradient(45deg, #96ceb4, #88d8b0);">
+                    🌲
+                </div>
+                <h3>森林綠意</h3>
+                <button class="btn" onclick="downloadPhoto('photo4', '#96ceb4', '#88d8b0')">下載照片 4</button>
+            </div>
+            
+            <div class="photo-item">
+                <div class="photo-preview" style="background: linear-gradient(45deg, #dda0dd, #da70d6);">
+                    🌸
+                </div>
+                <h3>花園美景</h3>
+                <button class="btn" onclick="downloadPhoto('photo5', '#dda0dd', '#da70d6')">下載照片 5</button>
+            </div>
+            
+            <div class="photo-item">
+                <div class="photo-preview" style="background: linear-gradient(45deg, #f4a460, #cd853f);">
+                    🏖️
+                </div>
+                <h3>沙灘夕陽</h3>
+                <button class="btn" onclick="downloadPhoto('photo6', '#f4a460', '#cd853f')">下載照片 6</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>🎨 自訂照片</h2>
+            <p>你也可以使用自己的照片！只需將任何圖片檔案：</p>
+            <ul>
+                <li>重新命名為 <code>photo1.jpg</code>, <code>photo2.jpg</code> 等格式</li>
+                <li>支援格式：JPG, PNG, GIF, BMP, WEBP</li>
+                <li>放入 <code>photo</code> 資料夾即可</li>
+            </ul>
+            <p><strong>提示：</strong>照片會自動調整大小以適應螢幕，建議使用解析度較高的圖片以獲得最佳效果。</p>
+        </div>
+    </div>
+
+    <script>
+        function downloadPhoto(filename, color1, color2) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 800;
+            canvas.height = 600;
+            const ctx = canvas.getContext('2d');
+            
+            // 建立漸層背景
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, color1);
+            gradient.addColorStop(1, color2);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 添加一些裝飾性圓圈
+            ctx.globalAlpha = 0.3;
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height,
+                    Math.random() * 100 + 50,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.fill();
+            }
+            
+            // 下載圖片
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename + '.jpg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 'image/jpeg', 0.9);
+        }
+    </script>
+</body>
+</html>
